@@ -57,6 +57,6 @@ jobs:
         # The action publishes no v0 major alias: SHA-pinned (third-party
         # publisher -> hash-pin per .github/zizmor.yml), bumped by Dependabot.
         # The same pin netcanon uses.
-        uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           min-severity: medium   # medium+ blocks; informational nudges don't
