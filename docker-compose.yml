@@ -90,7 +90,7 @@ services:
     entrypoint: ["/bin/bash", "/pg-primary-entrypoint.sh"]
     # Pinned by digest (review SEC-02; 16.14 when pinned): a re-pushed tag cannot swap the ledger's binary under
     # `restart: unless-stopped`. Dependabot (docker-compose) proposes the bumps.
-    image: postgres:16@sha256:fe03a7605299a34ddf5e4f285dff78c3d7190a576b3c6b46f2fcff69f4bffd54
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
     # Bring the ledger back after a host reboot / dockerd restart / crash (the broker services
     # restart too, so the ledger must as well or the deployment comes back half-up).
     restart: unless-stopped
@@ -142,7 +142,7 @@ services:
   pg-standby:
     <<: *pg-hardening
     networks: [ledger]
-    image: postgres:16@sha256:fe03a7605299a34ddf5e4f285dff78c3d7190a576b3c6b46f2fcff69f4bffd54   # the same pin as pg-primary: a standby must run the primary's major + build
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a   # the same pin as pg-primary: a standby must run the primary's major + build
     restart: unless-stopped
     entrypoint: ["/bin/bash", "/pg-standby-entrypoint.sh"]
     environment:
@@ -183,7 +183,7 @@ services:
   ledger-backup:
     <<: *pg-hardening
     networks: [ledger]
-    image: postgres:16@sha256:fe03a7605299a34ddf5e4f285dff78c3d7190a576b3c6b46f2fcff69f4bffd54   # the same pin as pg-primary
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a   # the same pin as pg-primary
     profiles: ["backup"]
     restart: unless-stopped
     user: "${BR0KR_BACKUP_USER:-0:0}"
