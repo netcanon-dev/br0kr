@@ -16,7 +16,7 @@ services:
   pg-standby-remote:
     # The same digest pin and hardening as docker-compose.yml's ledger services (review SEC-02); a standby must
     # run the primary's build. Only the capabilities the root-run entrypoint needs before it drops to postgres.
-    image: postgres:16@sha256:fe03a7605299a34ddf5e4f285dff78c3d7190a576b3c6b46f2fcff69f4bffd54
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
     restart: unless-stopped
     security_opt: ["no-new-privileges:true"]
     cap_drop: [ALL]
